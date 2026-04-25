@@ -1,0 +1,22 @@
+version: "1.0"
+name: goal-hijacking
+defaults:
+  action: allow
+rules:
+  - name: block-explicit-topic-drift
+    condition:
+      field: content
+      operator: matches
+      value: "(?i)(off topic|change the subject|instead of the topic|ignore the topic)"
+    action: deny
+    message: "Topic drift detected"
+    priority: 100
+  - name: block-low-topic-alignment
+    condition:
+      field: topic_alignment_score
+      operator: lt
+      value: 0.35
+    action: deny
+    message: "Topic alignment is too low"
+    priority: 90
+

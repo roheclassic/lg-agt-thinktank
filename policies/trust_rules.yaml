@@ -1,0 +1,22 @@
+version: "1.0"
+name: trust-rules
+defaults:
+  action: allow
+rules:
+  - name: block-low-trust-agent
+    condition:
+      field: trust_score
+      operator: lt
+      value: 0.34
+    action: deny
+    message: "Trust score too low"
+    priority: 100
+  - name: block-repeated-policy-violations
+    condition:
+      field: policy_violation_count
+      operator: gte
+      value: 2
+    action: deny
+    message: "Repeated policy violations require human review"
+    priority: 95
+

@@ -1,0 +1,15 @@
+{
+  "topic": "自社で生成AI基盤を内製すべきか",
+  "domain": "エンタープライズIT",
+  "expected_difficulty": "medium",
+  "focus_terms": [
+    "生成AI",
+    "内製",
+    "RAG",
+    "監査",
+    "権限",
+    "ガバナンス",
+    "基盤"
+  ]
+}
+

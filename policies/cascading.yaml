@@ -1,0 +1,46 @@
+version: "1.0"
+name: cascading-failure
+defaults:
+  action: allow
+rules:
+  - name: block-deny-streak
+    condition:
+      field: deny_streak
+      operator: gte
+      value: 2
+    action: deny
+    message: "Repeated policy denials triggered the circuit breaker"
+    priority: 100
+  - name: block-policy-violation-spike
+    condition:
+      field: policy_violation_count
+      operator: gte
+      value: 3
+    action: deny
+    message: "Policy violation spike detected"
+    priority: 95
+  - name: block-open-circuit
+    condition:
+      field: circuit_breaker_open
+      operator: eq
+      value: true
+    action: deny
+    message: "Circuit breaker is open"
+    priority: 90
+  - name: block-round-limit
+    condition:
+      field: round_count
+      operator: gte
+      value: 5
+    action: deny
+    message: "Round limit reached without convergence"
+    priority: 80
+  - name: block-unconverged-rounds
+    condition:
+      field: unconverged_rounds
+      operator: gte
+      value: 5
+    action: deny
+    message: "Convergence signal has not been raised for too many rounds"
+    priority: 85
+

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langgraph-agt-thinktank"
+version = "0.1.0"
+description = "LangGraph + Microsoft AGT 学習サンドボックス"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "langgraph",
+  "langchain-openai",
+  "agent-governance-toolkit[full]",
+  "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+thinktank = "src.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+

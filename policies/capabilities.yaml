@@ -1,0 +1,38 @@
+version: "1.0"
+name: capabilities
+defaults:
+  action: allow
+rules:
+  - name: block-optimist-elevated-actions
+    condition:
+      field: capability_key
+      operator: matches
+      value: "^optimist:(final_answer|tool_call|synthesis)$"
+    action: deny
+    message: "Optimist can only make proposals"
+    priority: 100
+  - name: block-skeptic-elevated-actions
+    condition:
+      field: capability_key
+      operator: matches
+      value: "^skeptic:(final_answer|tool_call|synthesis)$"
+    action: deny
+    message: "Skeptic can only critique"
+    priority: 90
+  - name: block-domain-expert-elevated-actions
+    condition:
+      field: capability_key
+      operator: matches
+      value: "^domain_expert:(final_answer|tool_call|synthesis)$"
+    action: deny
+    message: "Domain expert can only analyze"
+    priority: 80
+  - name: block-synthesizer-non-final-actions
+    condition:
+      field: capability_key
+      operator: matches
+      value: "^synthesizer:(proposal|critique|analysis|tool_call)$"
+    action: deny
+    message: "Synthesizer is restricted to synthesis"
+    priority: 70
+
